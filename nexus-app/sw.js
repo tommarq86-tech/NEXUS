@@ -1,7 +1,7 @@
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open('jarvis-pc-finder-v1').then((cache) =>
-      cache.addAll(['/', '/index.html', '/manifest.webmanifest', '/favicon.svg']),
+    caches.open('nexus-v1').then((cache) =>
+      cache.addAll(['./', './index.html', './manifest.webmanifest', './favicon.svg']),
     ),
   );
   self.skipWaiting();
@@ -12,7 +12,7 @@ self.addEventListener('activate', (event) => {
     caches.keys().then((keys) =>
       Promise.all(
         keys
-          .filter((key) => key !== 'jarvis-pc-finder-v1')
+          .filter((key) => key !== 'nexus-v1')
           .map((key) => caches.delete(key)),
       ),
     ),
@@ -28,12 +28,12 @@ self.addEventListener('fetch', (event) => {
     fetch(request)
       .then((response) => {
         const copy = response.clone();
-        caches.open('jarvis-pc-finder-v1').then((cache) => cache.put(request, copy));
+        caches.open('nexus-v1').then((cache) => cache.put(request, copy));
         return response;
       })
       .catch(() =>
         caches.match(request).then(
-          (cached) => cached || (isNavigation ? caches.match('/') : Response.error()),
+          (cached) => cached || (isNavigation ? caches.match('./') : Response.error()),
         ),
       ),
   );
