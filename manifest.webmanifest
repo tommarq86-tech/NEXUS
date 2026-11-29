@@ -1,19 +1,15 @@
 {
-  "name": "JARVIS PC Finder",
-  "short_name": "JARVIS",
-  "description": "Console locale de recherche et de comparaison de PC gaming en mode démo.",
-  "start_url": "/",
-  "scope": "/",
+  "id": "/NEXUS/nexus-app/",
+  "name": "NEXUS",
+  "short_name": "NEXUS",
+  "description": "Assistant IA pour ton PC",
+  "start_url": "/NEXUS/nexus-app/",
+  "scope": "/NEXUS/",
   "display": "standalone",
   "background_color": "#0e151c",
   "theme_color": "#0e151c",
-  "lang": "fr",
   "icons": [
-    {
-      "src": "/favicon.svg",
-      "sizes": "180x180",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    }
+    { "src": "/NEXUS/nexus-icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/NEXUS/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
   ]
 }

@@ -18,6 +18,7 @@
     href="static/style.css"
 >
 
+<link rel="manifest" href="/NEXUS/manifest.webmanifest">
     
 </head>
 
@@ -900,6 +901,44 @@
     }
 })();
 </script>
+
+<script id="nexus-install-bridge">
+(function () {
+    var installEvent = null;
+
+    window.addEventListener("beforeinstallprompt", function (e) {
+        e.preventDefault();
+        installEvent = e;
+    });
+
+    window.addEventListener("appinstalled", function () {
+        installEvent = null;
+    });
+
+    function bindInstall() {
+        var links = document.querySelectorAll('a[href*="installer=1"]');
+
+        for (var i = 0; i < links.length; i++) {
+            links[i].addEventListener("click", function (ev) {
+                if (!installEvent) {
+                    return;
+                }
+                ev.preventDefault();
+                var promptEvent = installEvent;
+                installEvent = null;
+                promptEvent.prompt();
+            });
+        }
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", bindInstall);
+    } else {
+        bindInstall();
+    }
+})();
+</script>
+
 </body>
 
 </html>
