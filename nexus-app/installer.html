@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Installer NEXUS</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0e151c;color:#e8f1f8;font-family:system-ui,sans-serif;text-align:center}
+main{max-width:420px;padding:24px}
+h1{margin:0 0 12px;font-size:32px}
+p{color:#9fb3c4;line-height:1.5}
+button{margin-top:20px;padding:14px 28px;font-size:18px;font-weight:700;border:0;border-radius:10px;background:#22d3ee;color:#0e151c;cursor:pointer}
+a{color:#22d3ee}
+#msg{min-height:24px}
+</style>
+</head>
+<body>
+<main>
+<h1>Installer NEXUS</h1>
+<p>NEXUS s’installe sur ton PC comme une vraie application, avec sa propre fenêtre.</p>
+<button id="btn" type="button">Cliquer pour installer</button>
+<p id="msg"></p>
+<p><a href="./">Ouvrir NEXUS sans installer</a></p>
+</main>
+<script>
+var ev = null;
+var msg = document.getElementById("msg");
+window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); ev = e; });
+window.addEventListener("appinstalled", function () { msg.textContent = "NEXUS est installé. Tu peux fermer cette page."; });
+if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js", { scope: "./" }).catch(function () {}); }
+document.getElementById("btn").addEventListener("click", function () {
+  if (!ev) { msg.textContent = "Ton navigateur ne propose pas l’installation ici (déjà installé ou non compatible). Essaie l’icône d’installation dans la barre d’adresse."; return; }
+  ev.prompt();
+  ev.userChoice.then(function (c) { msg.textContent = c.outcome === "accepted" ? "Installation en cours…" : "Installation annulée."; ev = null; });
+});
+</script>
+</body>
+</html>
