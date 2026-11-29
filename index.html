@@ -915,6 +915,10 @@
         installEvent = null;
     });
 
+        if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("/NEXUS/sw.js", { scope: "/NEXUS/" }).catch(function () {});
+    }
+
     function bindInstall() {
         var links = document.querySelectorAll('a[href*="installer=1"]');
 
